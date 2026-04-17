@@ -16,21 +16,23 @@ async function login(values) {
     try {
         let request = await fetch('https://ateneoclase.onrender.com/api/gestion-fp/login', {
             method: 'POST',
-            headers: {'content-type' : 'aplication/json'},
+            headers: {'Content-Type': 'application/json'},
             body: JSON.stringify(values)
         })
 
         let respuesta = await request.json();
 
-        if(respuesta.token) {
+        if (respuesta.token) {
             localStorage.setItem('token', respuesta.token);
-            console.log('Login correcto')
+            console.log('Login correcto');
+
+            window.location.href = 'dashboard.html';
         }
 
-        recibirDatos()
+        recibirDatos();
 
     } catch(error) {
-        console.error('Error: ', error)
+        console.error('Error: ', error);
     }
 
 }
@@ -41,11 +43,11 @@ async function recibirDatos() {
         let request = await fetch('https://ateneoclase.onrender.com/api/gestion-fp/socios/stats', {
             headers:{'Authorization': `Bearer ${token}`}
         });
-
+        
         let respuesta = await request.json();
         console.log(respuesta);
 
     } catch(error) {
-        console.error('Error: ', error)
+        console.error('Error: ', error);
     }
 }
