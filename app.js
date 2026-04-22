@@ -18,7 +18,7 @@ async function login(values) {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify(values)
-        })
+        });
 
         let respuesta = await request.json();
 
