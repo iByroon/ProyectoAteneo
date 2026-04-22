@@ -1,9 +1,13 @@
 let token = localStorage.getItem('token');
 
+let logOut_button = document.querySelector('#logOut_button');
+
 document.addEventListener('DOMContentLoaded', (e) => {
     if (!token) {
         window.location.href = 'index.html';
     }
+
+    obtenerSocios();
 });
 
 async function obtenerSocios() {
@@ -18,7 +22,44 @@ async function obtenerSocios() {
         let respuesta = await request.json();
         console.log(respuesta);
 
+        let tbody = document.querySelector('#tabla_socios');
+
+        respuesta.data.forEach(socio => {
+            let fila = document.createElement('tr');
+
+            let id = document.createElement('td');
+            let nombreCompleto = document.createElement('td');
+            let dni = document.createElement('td');
+            let telefono = document.createElement('td');
+            let email = document.createElement('td');
+            let estado = document.createElement('td');
+            let acciones = document.createElement('td');
+
+            id.textContent = socio.id;
+            nombreCompleto.textContent = `${socio.nombre} ${socio.apellido1} ${socio.apellido2}`;
+            dni.textContent = socio.nif;
+            telefono.textContent = socio.telefono;
+            email.textContent = socio.email;
+            estado.textContent = socio.estado;
+            acciones.textContent = 'Acciones';
+
+            fila.appendChild(id);
+            fila.appendChild(nombreCompleto);
+            fila.appendChild(dni);
+            fila.appendChild(telefono);
+            fila.appendChild(email);
+            fila.appendChild(estado);
+            fila.appendChild(acciones);
+
+            tbody.appendChild(fila);
+        });
+
     } catch(error) {
         console.log('Error: ' + error);
     }
 }
+
+    logOut_button.addEventListener('click', () => {
+        localStorage.removeItem('token');
+        window.location.href = 'index.html';
+    });
