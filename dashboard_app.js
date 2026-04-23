@@ -4,7 +4,7 @@ let logOut_button = document.querySelector('#logOut_button');
 
 document.addEventListener('DOMContentLoaded', (e) => {
     if (!token) {
-        window.location.href = 'index.html';
+        window.location.href = 'login.html';
     }
 
     obtenerSocios();
@@ -41,7 +41,7 @@ async function obtenerSocios() {
             telefono.textContent = socio.telefono;
             email.textContent = socio.email;
             estado.textContent = socio.estado;
-            acciones.textContent = 'Acciones';
+            acciones.textContent = '';
 
             fila.appendChild(id);
             fila.appendChild(nombreCompleto);
@@ -61,5 +61,5 @@ async function obtenerSocios() {
 
     logOut_button.addEventListener('click', () => {
         localStorage.removeItem('token');
-        window.location.href = 'index.html';
+        window.location.href = 'login.html';
     });
