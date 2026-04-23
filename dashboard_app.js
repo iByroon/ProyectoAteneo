@@ -35,13 +35,16 @@ async function obtenerSocios() {
             let estado = document.createElement('td');
             let acciones = document.createElement('td');
 
+            let readButton = document.createElement('button');
+            readButton.
+
             id.textContent = socio.id;
             nombreCompleto.textContent = `${socio.nombre} ${socio.apellido1} ${socio.apellido2}`;
             dni.textContent = socio.nif;
             telefono.textContent = socio.telefono;
             email.textContent = socio.email;
             estado.textContent = socio.estado;
-            acciones.textContent = '';
+            acciones.textContent = readButton;
 
             fila.appendChild(id);
             fila.appendChild(nombreCompleto);
