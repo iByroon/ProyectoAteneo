@@ -13,7 +13,6 @@ document.addEventListener('DOMContentLoaded', (e) => {
 async function obtenerSocios() {
     try {
         
-        let token = localStorage.getItem('token');
         let request = await fetch("https://ateneoclase.onrender.com/api/gestion-fp/socios", {
             method: 'GET',
             headers: {'Authorization': `Bearer ${token}`}
@@ -36,7 +35,13 @@ async function obtenerSocios() {
             let acciones = document.createElement('td');
 
             let readButton = document.createElement('button');
-            readButton.
+            let updateButton = document.createElement('button');
+            let deleteButton = document.createElement('button');
+
+            readButton.textContent = '👀';
+            updateButton.textContent = '✏️';
+            deleteButton.textContent = '🗑️';
+
 
             id.textContent = socio.id;
             nombreCompleto.textContent = `${socio.nombre} ${socio.apellido1} ${socio.apellido2}`;
@@ -44,7 +49,11 @@ async function obtenerSocios() {
             telefono.textContent = socio.telefono;
             email.textContent = socio.email;
             estado.textContent = socio.estado;
-            acciones.textContent = readButton;
+            
+            acciones.appendChild(readButton);
+            acciones.appendChild(updateButton);
+            acciones.appendChild(deleteButton);
+
 
             fila.appendChild(id);
             fila.appendChild(nombreCompleto);
@@ -61,6 +70,10 @@ async function obtenerSocios() {
         console.log('Error: ' + error);
     }
 }
+
+    readButton.addEventListener('click', () => {
+        
+    });
 
     logOut_button.addEventListener('click', () => {
         localStorage.removeItem('token');
