@@ -1,6 +1,6 @@
 let token = localStorage.getItem('token');
 
-let logOut_button = document.querySelector('#logOut_button');
+let logOutButton = document.querySelector('#logOutButton');
 
 document.addEventListener('DOMContentLoaded', (e) => {
     if (!token) {
@@ -39,9 +39,13 @@ async function obtenerSocios() {
             let deleteButton = document.createElement('button');
 
             readButton.textContent = '👀';
-            updateButton.textContent = '✏️';
-            deleteButton.textContent = '🗑️';
+            readButton.title = 'Ver Socio';
 
+            updateButton.textContent = '✏️';
+            updateButton.title = 'Editar Socio';
+
+            deleteButton.textContent = '🗑️';
+            deleteButton.title = 'Eliminar Socio';
 
             id.textContent = socio.id;
             nombreCompleto.textContent = `${socio.nombre} ${socio.apellido1} ${socio.apellido2}`;
@@ -71,11 +75,7 @@ async function obtenerSocios() {
     }
 }
 
-    readButton.addEventListener('click', () => {
-        
-    });
-
-    logOut_button.addEventListener('click', () => {
+    logOutButton.addEventListener('click', () => {
         localStorage.removeItem('token');
         window.location.href = 'login.html';
     });
