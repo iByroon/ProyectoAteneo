@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --azul:        #2563eb;
+    --azul-hover:  #1d4ed8;
+    --azul-suave:  #eff6ff;
+    --texto:       #0f172a;
+    --texto-suave: #94a3b8;
+    --borde:       #e2e8f0;
+    --fondo:       #f8fafc;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--fondo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    color: var(--texto);
+}
+
+h1 {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--azul);
+    margin-bottom: 32px;
+}
+
+form {
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+    margin-bottom: 8px;
+    display: block;
+}
+
+input {
+    width: 100%;
+    padding: 12px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #cbd5e1;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--texto);
+    outline: none;
+    margin-bottom: 24px;
+    transition: border-color 0.2s;
+}
+
+input:focus {
+    border-bottom-color: var(--azul);
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+#send_button {
+    margin-top: 12px;
+    padding: 13px;
+    background: var(--azul);
+    border: none;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+#send_button:hover {
+    background: var(--azul-hover);
+    transform: translateY(-1px);
+}
+
+#send_button:active {
+    transform: translateY(0);
+}
+
+.login-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 320px;
+}

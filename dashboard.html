@@ -6,20 +6,36 @@
     <title>Dashboard</title>
     <link rel="icon" href="img/logo.webp">
     <script src="js/dashboard.js" defer></script>
+    <link rel="stylesheet" href="styles/dashboard.css">
 </head>
+
+<div id="modal" style="display:none;">
+    <div id="modal_contenido">
+        <button id="modal_cerrar">✕</button>
+        <h2 id="modal_titulo">Información del Socio</h2>
+
+        <p><strong>ID</strong><span id="modal_id"></span></p>
+        <p><strong>Nombre</strong><span id="modal_nombre"></span></p>
+        <p><strong>DNI</strong><span id="modal_dni"></span></p>
+        <p><strong>Teléfono</strong><span id="modal_telefono"></span></p>
+        <p><strong>Email</strong><span id="modal_email"></span></p>
+        <p><strong>Estado</strong><span id="modal_estado"></span></p>
+    </div>
+</div>
+
 <body>
 
     <h1>Gestion de Socios</h1>
     <table>
         <thead>
             <tr>
-                <td>ID</td>
-                <td>Nombre Completo</td>
-                <td>DNI</td>
-                <td>Telefono</td>
-                <td>Email</td>
-                <td>Estado</td>
-                <td>Acciones</td>
+                <th>ID</th>
+                <th>Nombre Completo</th>
+                <th>DNI</th>
+                <th>Telefono</th>
+                <th>Email</th>
+                <th>Estado</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody id="tabla_socios"></tbody>        

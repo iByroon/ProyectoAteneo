@@ -3,30 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inicar Sesión</title>
+    <title>Iniciar Sesión</title>
     <script src="js/login.js" defer></script>
     <link rel="icon" href="img/logo.webp">
     <link rel="stylesheet" href="styles/login.css">
 </head>
 <body>
-    
-    
-    <h1>Acceso Secretaria</h1>
+    <div class="login-wrapper">
+        <h1>Acceso Secretaría</h1>
 
-    <form>
-        <label>Usuario:</label>
-        <br>
-        <input type="text" id="user_input">
+        <form>
+            <label for="user_input">Usuario</label>
+            <input type="text" id="user_input" placeholder="admin">
 
-        <br><br>
+            <label for="password_input">Contraseña</label>
+            <input type="password" id="password_input" placeholder="••••••••">
 
-        <label>Contraseña:</label>
-        <br>
-        <input type="password" id="password_input">
-
-        <br><br>
-
-        <button id="send_button">Iniciar Sesion</button>
-    </form>
+            <button id="send_button">Iniciar Sesión</button>
+        </form>
+    </div>
 </body>
 </html>

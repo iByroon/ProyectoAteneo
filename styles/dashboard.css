@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --azul:        #2563eb;
+    --azul-hover:  #1d4ed8;
+    --azul-suave:  #eff6ff;
+    --texto:       #0f172a;
+    --texto-suave: #64748b;
+    --borde:       #e2e8f0;
+    --fondo:       #f8fafc;
+    --blanco:      #ffffff;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--fondo);
+    font-family: 'Inter', sans-serif;
+    color: var(--texto);
+    padding: 40px;
+}
+
+h1 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: var(--texto);
+    margin-bottom: 24px;
+}
+
+/* Tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--blanco);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+}
+
+thead tr {
+    background: var(--azul-suave);
+    border-bottom: 1px solid var(--borde);
+}
+
+thead th,
+thead td {
+    padding: 13px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--azul);
+    text-align: left;
+}
+
+tbody tr {
+    border-bottom: 1px solid var(--borde);
+    transition: background 0.15s;
+}
+
+tbody tr:last-child {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #f1f5f9;
+}
+
+tbody td {
+    padding: 13px 16px;
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+tbody td:first-child {
+    font-weight: 600;
+    color: var(--texto);
+}
+
+/* Badge de estado */
+tbody td:nth-child(6) {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* Botones de acción */
+tbody td:last-child {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+tbody td:last-child button {
+    padding: 6px 10px;
+    background: transparent;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    line-height: 1;
+}
+
+tbody td:last-child button:hover {
+    background: var(--azul-suave);
+    border-color: var(--azul);
+    transform: translateY(-1px);
+}
+
+tbody td:last-child button:active {
+    transform: translateY(0);
+}
+
+/* Botón logout */
+#logOutButton {
+    margin-top: 28px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+#logOutButton:hover {
+    border-color: #ef4444;
+    color: #ef4444;
+}
+
+/* Modal */
+#modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+#modal_contenido {
+    background: var(--blanco);
+    border-radius: 12px;
+    padding: 36px;
+    width: 420px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    position: relative;
+    animation: modalIn 0.2s ease forwards;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#modal_titulo {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--texto);
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--borde);
+}
+
+#modal_contenido p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--fondo);
+    font-size: 13px;
+}
+
+#modal_contenido p strong {
+    font-weight: 500;
+    color: var(--texto-suave);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+#modal_contenido p span {
+    color: var(--texto);
+    font-weight: 400;
+}
+
+#modal_cerrar {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    font-size: 16px;
+    color: var(--texto-suave);
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background 0.15s, color 0.15s;
+}
+
+#modal_cerrar:hover {
+    background: var(--fondo);
+    color: var(--texto);
+}

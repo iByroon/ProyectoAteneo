@@ -68,6 +68,21 @@ async function obtenerSocios() {
             fila.appendChild(acciones);
 
             tbody.appendChild(fila);
+
+            readButton.addEventListener('click', () => {
+                document.querySelector('#modal_id').textContent = socio.id;
+                document.querySelector('#modal_nombre').textContent = `${socio.nombre} ${socio.apellido1} ${socio.apellido2}`;
+                document.querySelector('#modal_dni').textContent = socio.nif;
+                document.querySelector('#modal_telefono').textContent = socio.telefono;
+                document.querySelector('#modal_email').textContent = socio.email;
+                document.querySelector('#modal_estado').textContent = socio.estado;
+
+                document.querySelector('#modal').style.display = 'flex';
+            });
+        });
+
+        document.querySelector('#modal_cerrar').addEventListener('click', () => {
+        document.querySelector('#modal').style.display = 'none';
         });
 
     } catch(error) {
