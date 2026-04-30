@@ -1,14 +1,70 @@
 let token = localStorage.getItem('token');
 let logOutButton = document.querySelector('#logOutButton');
+let createButton = document.querySelector('#createButton');
 let modal = document.querySelector('#modal');
 let modalGuardar = document.querySelector('#modal_guardar');
+let modoActual = '';
+let socioActualId = null;
 
-document.addEventListener('DOMContentLoaded', (e) => {
+document.addEventListener('DOMContentLoaded', () => {
     if (!token) {
         window.location.href = 'login.html';
+        return;
     }
 
     obtenerSocios();
+
+    createButton.addEventListener('click', () => {
+        abrirModal('crear');
+    });
+
+    document.querySelector('#modal_cerrar').addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+
+    modalGuardar.addEventListener('click', async () => {
+        let datos = {
+            nombre: document.querySelector('#modal_nombre').value,
+            apellido1: document.querySelector('#modal_apellido1').value,
+            apellido2: document.querySelector('#modal_apellido2').value,
+            nif: document.querySelector('#modal_dni').value,
+            fecha_nacimiento: document.querySelector('#modal_fecha_nacimiento').value,
+            lugar_nacimiento: document.querySelector('#modal_lugar_nacimiento').value,
+            domicilio: document.querySelector('#modal_domicilio').value,
+            ciudad: document.querySelector('#modal_ciudad').value,
+            codigo_postal: document.querySelector('#modal_codigo_postal').value,
+            telefono: document.querySelector('#modal_telefono').value,
+            email: document.querySelector('#modal_email').value
+        };
+
+        if (modoActual === 'crear') {
+            let request = await fetch('https://ateneoclase.onrender.com/api/gestion-fp/socios', {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(datos)
+            });
+            let respuesta = await request.json();
+            console.log(respuesta);
+
+        } else if (modoActual === 'editar') {
+            let request = await fetch(`https://ateneoclase.onrender.com/api/gestion-fp/socios/${socioActualId}`, {
+                method: 'PATCH',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(datos)
+            });
+            let respuesta = await request.json();
+            console.log(respuesta);
+        }
+
+        modal.style.display = 'none';
+        location.reload();
+    });
 });
 
 async function obtenerSocioById(id) {
@@ -19,10 +75,13 @@ async function obtenerSocioById(id) {
 }
 
 function abrirModal(modo, socio = {}) {
-    let modalTitulo = document.querySelector('#modal_titulo');
-    let modalGuardar = document.querySelector('#modal_guardar');
+    modoActual = modo;
+    socioActualId = socio.id || null;
 
-    // Rellenar campos
+    let modalTitulo = document.querySelector('#modal_titulo');
+
+    document.querySelector('#modal_id').closest('.form-group').style.display = 'block';
+
     document.querySelector('#modal_id').value = socio.id || '';
     document.querySelector('#modal_nombre').value = socio.nombre || '';
     document.querySelector('#modal_apellido1').value = socio.apellido1 || '';
@@ -36,7 +95,6 @@ function abrirModal(modo, socio = {}) {
     document.querySelector('#modal_telefono').value = socio.telefono || '';
     document.querySelector('#modal_email').value = socio.email || '';
 
-    // Configurar según modo
     let soloLectura = modo === 'ver';
     document.querySelectorAll('#modal_contenido input').forEach(input => {
         input.disabled = soloLectura;
@@ -49,20 +107,20 @@ function abrirModal(modo, socio = {}) {
         modalTitulo.textContent = 'Editar Socio';
         modalGuardar.style.display = 'block';
         document.querySelector('#modal_id').disabled = true;
-        
     } else if (modo === 'crear') {
         modalTitulo.textContent = 'Nuevo Socio';
         modalGuardar.style.display = 'block';
+        document.querySelector('#modal_id').closest('.form-group').style.display = 'none';
     }
 
     modal.style.display = 'flex';
 }
+
 async function obtenerSocios() {
     try {
-        
         let request = await fetch("https://ateneoclase.onrender.com/api/gestion-fp/socios", {
             method: 'GET',
-            headers: {'Authorization': `Bearer ${token}`}
+            headers: { 'Authorization': `Bearer ${token}` }
         });
 
         let respuesta = await request.json();
@@ -87,10 +145,8 @@ async function obtenerSocios() {
 
             readButton.textContent = '👀';
             readButton.title = 'Ver Socio';
-
             updateButton.textContent = '✏️';
             updateButton.title = 'Editar Socio';
-
             deleteButton.textContent = '🗑️';
             deleteButton.title = 'Eliminar Socio';
 
@@ -100,11 +156,10 @@ async function obtenerSocios() {
             telefono.textContent = socio.telefono;
             email.textContent = socio.email;
             estado.textContent = socio.estado;
-            
+
             acciones.appendChild(readButton);
             acciones.appendChild(updateButton);
             acciones.appendChild(deleteButton);
-
 
             fila.appendChild(id);
             fila.appendChild(nombreCompleto);
@@ -127,16 +182,12 @@ async function obtenerSocios() {
             });
         });
 
-        document.querySelector('#modal_cerrar').addEventListener('click', () => {
-            modal.style.display = 'none';
-        });
-
     } catch(error) {
         console.log('Error: ' + error);
     }
 }
 
-    logOutButton.addEventListener('click', () => {
-        localStorage.removeItem('token');
-        window.location.href = 'login.html';
-    });
+logOutButton.addEventListener('click', () => {
+    localStorage.removeItem('token');
+    window.location.href = 'login.html';
+});
