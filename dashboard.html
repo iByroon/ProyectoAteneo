@@ -9,20 +9,6 @@
     <link rel="stylesheet" href="styles/dashboard.css">
 </head>
 
-<div id="modal" style="display:none;">
-    <div id="modal_contenido">
-        <button id="modal_cerrar">✕</button>
-        <h2 id="modal_titulo">Información del Socio</h2>
-
-        <p><strong>ID</strong><span id="modal_id"></span></p>
-        <p><strong>Nombre</strong><span id="modal_nombre"></span></p>
-        <p><strong>DNI</strong><span id="modal_dni"></span></p>
-        <p><strong>Teléfono</strong><span id="modal_telefono"></span></p>
-        <p><strong>Email</strong><span id="modal_email"></span></p>
-        <p><strong>Estado</strong><span id="modal_estado"></span></p>
-    </div>
-</div>
-
 <body>
 
     <h1>Gestion de Socios</h1>
@@ -44,5 +30,63 @@
     <br>
     
     <button id="logOutButton">Cerrar Sesion</button>
+
+    <div id="modal" style="display:none;">
+        <div id="modal_contenido">
+            <button id="modal_cerrar">✕</button>
+            <h2 id="modal_titulo"></h2>
+        
+            <div class="form-group">
+                <label>ID</label>
+                <input type="text" id="modal_id">
+            </div>
+            <div class="form-group">
+                <label>Nombre</label>
+                <input type="text" id="modal_nombre">
+            </div>
+            <div class="form-group">
+                <label>Apellido 1</label>
+                <input type="text" id="modal_apellido1">
+            </div>
+            <div class="form-group">
+                <label>Apellido 2</label>
+                <input type="text" id="modal_apellido2">
+            </div>
+            <div class="form-group">
+                <label>DNI</label>
+                <input type="text" id="modal_dni">
+            </div>
+            <div class="form-group">
+                <label>Fecha de Nacimiento</label>
+                <input type="date" id="modal_fecha_nacimiento">
+            </div>
+            <div class="form-group">
+                <label>Lugar de Nacimiento</label>
+                <input type="text" id="modal_lugar_nacimiento">
+            </div>
+            <div class="form-group">
+                <label>Domicilio</label>
+                <input type="text" id="modal_domicilio">
+            </div>
+            <div class="form-group">
+                <label>Ciudad</label>
+                <input type="text" id="modal_ciudad">
+            </div>
+            <div class="form-group">
+                <label>Código Postal</label>
+                <input type="text" id="modal_codigo_postal">
+            </div>
+            <div class="form-group">
+                <label>Teléfono</label>
+                <input type="text" id="modal_telefono">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="modal_email">
+            </div>
+        
+            <button id="modal_guardar" style="display:none;">Guardar</button>
+        </div>
+    </div>
 </body>
 </html>
