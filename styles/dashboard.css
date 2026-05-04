@@ -258,3 +258,28 @@ tbody td:last-child button:active {
     background: var(--fondo);
     color: var(--texto);
 }
+
+#createButton {
+    margin-bottom: 24px;
+    padding: 12px 24px;
+    background: var(--azul);
+    border: none;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+#createButton:hover {
+    background: var(--azul-hover);
+    transform: translateY(-1px);
+}
+
+#createButton:active {
+    transform: translateY(0);
+}

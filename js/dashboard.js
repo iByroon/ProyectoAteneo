@@ -180,6 +180,19 @@ async function obtenerSocios() {
                 let socioCompleto = await obtenerSocioById(socio.id);
                 abrirModal('editar', socioCompleto);
             });
+
+            deleteButton.addEventListener('click', async () => {
+                if (confirm(`¿Seguro que quieres eliminar a ${socio.nombre} ${socio.apellido1} ${socio.apellido2}?`)) {
+                    let request = await fetch(`https://ateneoclase.onrender.com/api/gestion-fp/socios/${socio.id}`, {
+                        method: 'DELETE',
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    let respuesta = await request.json();
+                    console.log(respuesta);
+                    location.reload();
+                }
+            });
+
         });
 
     } catch(error) {
